@@ -5,10 +5,12 @@
 ### 1 Create an Ubuntu 22.04 VM (10 min)
 
 **1.1 Resource group (portal)**
+
 Go to portal.azure.com → Resource groups → + Create.
 Name it e.g. piano-fingering-rg, choose a region near you, click Review + Create → Create.
 
 **1.2 Virtual machine**
+
 Inside the new RG click + Create ▸ Azure virtual machine.
 Basics
 VM name: piano-fingering-vm
@@ -24,38 +26,40 @@ az vm create -g piano-fingering-rg -n piano-fingering-vm \
     --image UbuntuLTS --size Standard_B2s \
     --admin-username azureuser --generate-ssh-keys
 
-** 2 Remote-SSH from VS Code (3 min)
+### 2 Remote-SSH from VS Code (3 min)
 
 Install the Remote – SSH extension if VS Code proposes it.
 Press ⌘⇧P → Remote-SSH: Add New Host… → paste the SSH line from the portal (Connect blade, e.g. ssh azureuser@<public-ip>).
 [code.visualstudio.com](https://code.visualstudio.com/docs/remote/ssh-tutorial?utm_source=chatgpt.com)
 ⌘⇧P → Remote-SSH: Connect to Host… → pick the entry; a new VS Code window opens, green “SSH: piano-fingering-vm” indicator appears—✅ connection done.
-3 First-time VM configuration (8 min)
 
-3.1 Update & essentials
-sudo apt update && sudo apt upgrade -y
-sudo apt install -y git curl build-essential
-3.2 Install Python 3.12 via Deadsnakes PPA
-sudo add-apt-repository ppa:deadsnakes/ppa -y
-sudo apt update
-sudo apt install -y python3.12 python3.12-venv python3.12-dev
-python3.12 --version   # expect Python 3.12.x
-phoenixnap.com
+### 3 First-time VM configuration (8 min)
 
-3.3 Git LFS
-curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | sudo bash
-sudo apt install -y git-lfs
-git lfs install
-askubuntu.com
+**3.1 Update & essentials
+`sudo apt update && sudo apt upgrade -y`
+`sudo apt install -y git curl build-essential`
 
-3.4 Docker Engine + Compose plugin
-curl -fsSL https://get.docker.com | sudo sh
-sudo usermod -aG docker $USER
-newgrp docker    # refresh group without logging out
-docker run hello-world   # prints “Hello from Docker!”  ✅
+**3.2 Install Python 3.12 via Deadsnakes PPA
+`sudo add-apt-repository ppa:deadsnakes/ppa -y`
+`sudo apt update`
+`sudo apt install -y python3.12 python3.12-venv python3.12-dev`
+`python3.12 --version   # expect Python 3.12.x`
+
+
+**3.3 Git LFS
+`curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | sudo bash`
+`sudo apt install -y git-lfs`
+`git lfs install`
+
+
+**3.4 Docker Engine + Compose plugin
+`curl -fsSL https://get.docker.com | sudo sh`
+`sudo usermod -aG docker $USER`
+`newgrp docker    # refresh group without logging out`
+`docker run hello-world   # prints “Hello from Docker!”  ✅`
 [docs.docker.com](https://docs.docker.com/engine/install/ubuntu/?utm_source=chatgpt.com)
 
-4 Clone your GitHub repo & set up the project (5 min)
+### 4 Clone your GitHub repo & set up the project (5 min)
 
 mkdir ~/src && cd ~/src
 git clone https://github.com/<your-user>/piano-fingering-csp.git
