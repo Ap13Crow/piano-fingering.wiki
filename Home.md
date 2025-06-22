@@ -76,3 +76,18 @@ Press ⌘⇧P → Remote-SSH: Add New Host… → paste the SSH line from the po
 music21 installs its own dependencies; no system packages needed.
 
 
+### 5. use toprock/audiveris (one-liner)
+
+_toprock/audiveris_ is the same container the original weidi/audiveris-docker project documents; its entry-point scans everything under /input and writes MusicXML to /output 
+[github.com](https://github.com/weidi/audiveris-docker?utm_source=chatgpt.com)
+[hub.docker.com](https://hub.docker.com/r/toprock/audiveris)
+.
+
+`docker pull toprock/audiveris             # ~680 MB download  :contentReference[oaicite:1]{index=1}`
+
+`docker run --rm \`
+  `-v ~/data/pdf:/input \`
+  `-v ~/data/xml:/output \`
+  `toprock/audiveris`
+
+
