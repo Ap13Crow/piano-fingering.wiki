@@ -76,6 +76,19 @@ Press ⌘⇧P → Remote-SSH: Add New Host… → paste the SSH line from the po
 music21 installs its own dependencies; no system packages needed.
 
 
+Create some new data folder for the PDF and XML format of the music sheets
+
+`mkdir -p /var/src/piano-fingering/data/pdf /var/src/piano-fingering/data/xml /var/src/piano-fingering/projects/audiveris-builds`
+
+Get music sheet from IMSLP
+A. Direct import using wget
+
+`wget -O bach_invention8.pdf   https://s9.imslp.org/files/imglnks/usimg/6/6e/IMSLP93859-PMLP03267-Bach_invention_No_8_%282008_RSB%29.pdf`
+
+B. Crawler with search function
+
+...
+
 ### 5. use toprock/audiveris (one-liner)
 
 _toprock/audiveris_ is the same container the original weidi/audiveris-docker project documents; its entry-point scans everything under /input and writes MusicXML to /output 
@@ -89,5 +102,13 @@ _toprock/audiveris_ is the same container the original weidi/audiveris-docker pr
   `-v ~/data/pdf:/input \`
   `-v ~/data/xml:/output \`
   `toprock/audiveris`
+
+
+
+Checkpoint: You can inspect a MusicXML quickly with music21:
+
+from music21 import converter
+s = converter.parse('~/data/xml/bach_invention8.mxl')
+s.show('text')
 
 
