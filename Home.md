@@ -35,24 +35,28 @@ Press ⌘⇧P → Remote-SSH: Add New Host… → paste the SSH line from the po
 
 ### 3 First-time VM configuration (8 min)
 
-**3.1 Update & essentials
+**3.1 Update & essentials**
+
 `sudo apt update && sudo apt upgrade -y`
 `sudo apt install -y git curl build-essential`
 
-**3.2 Install Python 3.12 via Deadsnakes PPA
+**3.2 Install Python 3.12 via Deadsnakes PPA**
+
 `sudo add-apt-repository ppa:deadsnakes/ppa -y`
 `sudo apt update`
 `sudo apt install -y python3.12 python3.12-venv python3.12-dev`
 `python3.12 --version   # expect Python 3.12.x`
 
 
-**3.3 Git LFS
+**3.3 Git LFS**
+
 `curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | sudo bash`
 `sudo apt install -y git-lfs`
 `git lfs install`
 
 
-**3.4 Docker Engine + Compose plugin
+**3.4 Docker Engine + Compose plugin**
+
 `curl -fsSL https://get.docker.com | sudo sh`
 `sudo usermod -aG docker $USER`
 `newgrp docker    # refresh group without logging out`
@@ -61,13 +65,14 @@ Press ⌘⇧P → Remote-SSH: Add New Host… → paste the SSH line from the po
 
 ### 4 Clone your GitHub repo & set up the project (5 min)
 
-mkdir ~/src && cd ~/src
-git clone https://github.com/<your-user>/piano-fingering-csp.git
-cd piano-fingering-csp
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install --upgrade pip
-pip install music21 python-constraint pytest
-pytest    # green dots = environment is ready
+`mkdir ~/src && cd ~/src`
+`git clone https://github.com/<your-user>/piano-fingering-csp.git`
+`cd piano-fingering-csp`
+`python3.12 -m venv .venv && source .venv/bin/activate`
+`pip install --upgrade pip`
+`pip install music21 python-constraint pytest`
+`pytest    # green dots = environment is ready`
+
 music21 installs its own dependencies; no system packages needed.
 
 
